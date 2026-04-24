@@ -1,0 +1,199 @@
+/* =============================================
+   Employee Management System — App Styles
+   Clean, simple, beginner-friendly CSS
+   ============================================= */
+
+/* ── CSS Variables (easy to customize) ── */
+:root {
+  --bg:         #f0f2f5;
+  --surface:    #ffffff;
+  --border:     #e2e8f0;
+  --text:       #1a202c;
+  --muted:      #718096;
+  --primary:    #3b82f6;
+  --primary-hv: #2563eb;
+  --danger:     #ef4444;
+  --danger-hv:  #dc2626;
+  --success:    #22c55e;
+  --warning:    #f59e0b;
+  --radius:     10px;
+  --shadow:     0 2px 12px rgba(0,0,0,0.07);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── Layout ── */
+.app { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+
+.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.app-header h1 { font-size: 2rem; font-weight: 700; color: var(--text); }
+.app-header p  { color: var(--muted); margin-top: 4px; }
+
+.app-main { display: flex; flex-direction: column; gap: 24px; }
+
+/* ── Card ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+/* ── Toast Notifications ── */
+.toast {
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: 0.9rem;
+  animation: fadeIn 0.2s ease;
+}
+.toast-error   { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+.toast-success { background: #f0fdf4; color: #15803d; border: 1px solid #86efac; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ── Form ── */
+.form-card h2 { font-size: 1.1rem; margin-bottom: 20px; }
+
+.emp-form { display: flex; flex-direction: column; gap: 16px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+.field label { font-size: 0.85rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.field input,
+.field select {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fafafa;
+  color: var(--text);
+  transition: border-color 0.15s;
+  outline: none;
+  width: 100%;
+}
+.field input:focus,
+.field select:focus { border-color: var(--primary); background: #fff; }
+
+.form-actions { display: flex; gap: 10px; margin-top: 4px; }
+
+/* ── Buttons ── */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary  { background: var(--primary);  color: #fff; }
+.btn-primary:hover { background: var(--primary-hv); }
+
+.btn-ghost    { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--border); }
+
+.btn-edit     { background: #eff6ff; color: var(--primary); font-size: 0.82rem; padding: 6px 14px; }
+.btn-edit:hover { background: #dbeafe; }
+
+.btn-delete   { background: #fef2f2; color: var(--danger); font-size: 0.82rem; padding: 6px 14px; }
+.btn-delete:hover { background: #fee2e2; }
+
+/* ── Employee List ── */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.list-header h2 { font-size: 1.1rem; }
+
+.badge {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.status-msg { color: var(--muted); text-align: center; padding: 24px 0; font-size: 0.95rem; }
+
+.emp-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.emp-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: #fafafa;
+  transition: border-color 0.15s, background 0.15s;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.emp-item:hover { background: #fff; border-color: #c7d2fe; }
+.emp-item--editing { border-color: var(--primary); background: #eff6ff; }
+
+/* Avatar circle with first letter */
+.emp-info { display: flex; align-items: center; gap: 12px; }
+
+.emp-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.emp-name  { font-weight: 600; font-size: 0.95rem; }
+.emp-email { font-size: 0.82rem; color: var(--muted); }
+
+.emp-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.emp-actions { display: flex; gap: 6px; }
+
+/* ── Role Tags ── */
+.role-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.role-admin     { background: #fce7f3; color: #9d174d; }
+.role-manager   { background: #fef3c7; color: #92400e; }
+.role-developer { background: #dbeafe; color: #1e40af; }
+.role-designer  { background: #ede9fe; color: #5b21b6; }
+.role-intern    { background: #d1fae5; color: #065f46; }
+
+/* ── Responsive ── */
+@media (max-width: 520px) {
+  .emp-item { flex-direction: column; align-items: flex-start; }
+  .emp-meta { width: 100%; justify-content: space-between; }
+  .form-actions { flex-direction: column; }
+  .btn { width: 100%; text-align: center; }
+}
